@@ -71,8 +71,16 @@
   <section class="section alt" id="featured">
     <div class="container">
       <h2>Featured projects</h2>
-      <p class="sub">The three projects that match today's Dubai job market — connected vehicles, IoT, and full-stack.</p>
+      <p class="sub">The projects that match today's Dubai job market — hardware, connected vehicles, IoT, and full-stack.</p>
       <div class="featured-grid">
+        <article class="featured-card">
+          <span class="badge">Hardware</span>
+          <h3>Aquarium LED Driver Panel</h3>
+          <p>4-board 24 V LED driver panel designed in KiCad 8 — AL8860 constant-current channels, dual-rail power, ESP32-C3 2 kHz PWM firmware. Fabricated; bench bring-up under way.</p>
+          <div class="metric"><span class="num">4</span><span class="lbl">PCBs routed, DRC-clean &amp; fabricated</span></div>
+          <div class="metric"><span class="num">7</span><span class="lbl">constant-current LED channels</span></div>
+          <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
         <article class="featured-card">
           <span class="badge">Full-stack</span>
           <h3>Vehicle Service Tracker</h3>
@@ -143,6 +151,7 @@
       { n: '07', title: 'Vehicle Service Tracker', desc: 'Full-stack app: React + Express + SQL + JWT + Docker.', num: '1.6ms', lbl: 'authenticated API latency', tags: ['React', 'Node.js', 'SQL', 'Docker'], readme: 'https://github.com/Akshat-Jagdev/vehicle-service-tracker', featured: true },
       { n: '08', title: 'IoT Smart Parking', desc: 'MQTT sensors → broker → real-time WebSocket dashboard.', num: '24k', lbl: 'messages/sec, ~25ms round-trip', tags: ['MQTT', 'ESP32', 'WebSockets'], readme: 'https://github.com/Akshat-Jagdev/iot-smart-parking', featured: true },
       { n: '09', title: 'OBD-II Telematics', desc: 'Fleet platform: live PIDs, DTC decode, alerts, map.', num: '27k', lbl: 'messages/sec, ~22ms alerts', tags: ['OBD-II', 'MQTT', 'Telematics'], readme: 'https://github.com/Akshat-Jagdev/obd2-fleet-telematics', featured: true },
+      { n: '11', title: 'Aquarium LED Driver', desc: '4-board 24 V LED driver panel: KiCad PCBs, ESP32-C3 PWM firmware, calculators, test procedures.', num: '4', lbl: 'PCBs routed, DRC-clean & fabricated', tags: ['KiCad', 'PCB', 'ESP32', 'Power'], readme: 'https://github.com/Akshat-Jagdev/aquarium-led-driver', featured: true },
     ];
 
     document.getElementById('projectGrid').innerHTML = projects.map((p) => `
