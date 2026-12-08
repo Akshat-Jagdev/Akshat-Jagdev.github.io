@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akshat Jagdev — Software Developer · IoT & Connected Vehicles</title>
-  <meta name="description" content="Portfolio of Akshat Jagdev — software developer focused on IoT, connected vehicles, and full-stack web apps. 11 projects with measurable results." />
+  <title>Akshat Jagdev — Junior Backend / API Developer</title>
+  <meta name="description" content="Portfolio of Akshat Jagdev — junior backend and API developer: Node.js, SQL, tested REST APIs, and a software internship at SAIL Bhilai Steel Plant." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- ===== Hero ===== -->
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">Software Developer · Dubai</p>
+      <p class="eyebrow">Junior Backend / API Developer · Dubai</p>
       <h1>Akshat Jagdev</h1>
       <p class="tagline">
-        I build <strong>connected-vehicle and smart-city software</strong> —
-        full-stack web apps, MQTT IoT systems, and OBD-II telematics platforms.
+        I build <strong>REST APIs with Node.js and SQL</strong>. B.Tech in Computer Science and Engineering.
+        Software intern at Bhilai Steel Plant (SAIL), Jul–Sep 2024, replacing a manual spreadsheet process
+        with a database-driven web application (Java Servlets, JSP, JDBC, MySQL).
       </p>
       <div class="hero-cta">
         <a class="btn" href="#projects">See the projects</a>
         <a class="btn ghost" href="#contact">Contact</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><span class="num">27k+</span><span class="lbl">msg/sec ingested</span></div>
-        <div class="stat"><span class="num">99.6%</span><span class="lbl">latency reduction</span></div>
-        <div class="stat"><span class="num">1.4ms</span><span class="lbl">query over 1M rows</span></div>
-        <div class="stat"><span class="num">30</span><span class="lbl">passing tests</span></div>
+        <div class="stat"><span class="num">12</span><span class="lbl">REST endpoints, vehicle tracker</span></div>
+        <div class="stat"><span class="num">15/15</span><span class="lbl">API tests passing</span></div>
+        <div class="stat"><span class="num">1M</span><span class="lbl">generated sales records pre-aggregated</span></div>
       </div>
     </div>
   </header>
@@ -36,31 +36,29 @@
       <h2>Skills</h2>
       <div class="skill-groups">
         <div class="skill-group">
-          <h3>Web</h3>
+          <h3>Backend</h3>
           <div class="tags">
-            <span>React</span><span>Node.js</span><span>Express</span><span>SQL</span>
-            <span>REST APIs</span><span>JWT auth</span><span>Docker</span>
+            <span>Node.js</span><span>Express</span><span>REST APIs</span><span>SQL</span>
+            <span>SQLite</span><span>JWT auth</span><span>API testing</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>IoT</h3>
+          <h3>Languages &amp; tools</h3>
           <div class="tags">
-            <span>MQTT</span><span>ESP32</span><span>WebSockets</span><span>Raspberry Pi</span>
-            <span>Real-time data</span><span>Retained messages</span>
+            <span>JavaScript</span><span>TypeScript</span><span>Python</span><span>React</span>
+            <span>Git</span><span>Docker</span><span>GitHub Actions (CI)</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>Automotive</h3>
+          <h3>IoT &amp; hardware</h3>
           <div class="tags">
-            <span>OBD-II</span><span>CAN bus</span><span>DTC diagnostics</span><span>Telematics</span>
-            <span>Fleet software</span><span>ELM327</span>
+            <span>MQTT</span><span>WebSockets</span><span>ESP32</span><span>Retained messages</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>Core</h3>
+          <h3>Vehicle data (simulated)</h3>
           <div class="tags">
-            <span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Git</span>
-            <span>Testing</span><span>Performance</span><span>CI/CD</span>
+            <span>OBD-II PID definitions</span><span>DTC lookup</span>
           </div>
         </div>
       </div>
@@ -71,8 +69,39 @@
   <section class="section alt" id="featured">
     <div class="container">
       <h2>Featured projects</h2>
-      <p class="sub">The projects that match today's Dubai job market — hardware, connected vehicles, IoT, and full-stack.</p>
+      <p class="sub">Backend and API work first, then IoT and hardware projects.</p>
       <div class="featured-grid">
+        <article class="featured-card">
+          <span class="badge">Full-stack</span>
+          <h3>Vehicle Service Tracker</h3>
+          <p>React + Node + SQL + JWT auth. 12 REST endpoints, mileage-based service predictions, Dockerfile included.</p>
+          <div class="metric"><span class="num">1.6ms</span><span class="lbl">avg authenticated request, local benchmark</span></div>
+          <div class="metric"><span class="num">15/15</span><span class="lbl">tests passing</span></div>
+          <a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Backend</span>
+          <h3>HRD Records System</h3>
+          <p>Spring Boot + PostgreSQL API with role-based access and an audit trail, React/TypeScript front end. Personal project on synthetic data, separate from the internship.</p>
+          <div class="metric"><span class="num">CI</span><span class="lbl">backend verify + TypeScript build on GitHub Actions</span></div>
+          <a href="https://github.com/Akshat-Jagdev/10-hrd-records-system" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">IoT</span>
+          <h3>Smart Parking System</h3>
+          <p>Simulated MQTT parking sensors → broker → WebSocket dashboard. Includes an ESP32 sketch that has not been flashed.</p>
+          <div class="metric"><span class="num">~22k</span><span class="lbl">msg/sec, 1,000-message local burst</span></div>
+          <div class="metric"><span class="num">~27ms</span><span class="lbl">avg publish → backend, same burst</span></div>
+          <a href="https://github.com/Akshat-Jagdev/iot-smart-parking" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Automotive</span>
+          <h3>OBD-II Telematics (simulated)</h3>
+          <p>Simulated readings from 10 virtual vehicles using OBD-II PID definitions, an 86-code DTC lookup and alert rules. Not tested with a vehicle or ELM327 adapter.</p>
+          <div class="metric"><span class="num">~25k</span><span class="lbl">msg/sec, 1,000-message local burst</span></div>
+          <div class="metric"><span class="num">86</span><span class="lbl">trouble codes in lookup table</span></div>
+          <a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
         <article class="featured-card">
           <span class="badge">Hardware</span>
           <h3>Aquarium LED Driver Panel</h3>
@@ -80,30 +109,6 @@
           <div class="metric"><span class="num">4</span><span class="lbl">PCBs routed, DRC-clean &amp; fabricated</span></div>
           <div class="metric"><span class="num">7</span><span class="lbl">constant-current LED channels</span></div>
           <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Full-stack</span>
-          <h3>Vehicle Service Tracker</h3>
-          <p>React + Node + SQL + JWT auth. 12 REST endpoints, mileage-based service predictions, Dockerized.</p>
-          <div class="metric"><span class="num">1.6ms</span><span class="lbl">authenticated API latency</span></div>
-          <div class="metric"><span class="num">15/15</span><span class="lbl">tests passing</span></div>
-          <a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">IoT</span>
-          <h3>Smart Parking System</h3>
-          <p>MQTT sensors → broker → WebSocket dashboard. A miniature of Dubai's Parkin deployment. ESP32-ready.</p>
-          <div class="metric"><span class="num">24k</span><span class="lbl">messages/sec ingested</span></div>
-          <div class="metric"><span class="num">~25ms</span><span class="lbl">end-to-end round-trip</span></div>
-          <a href="https://github.com/Akshat-Jagdev/iot-smart-parking" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Automotive</span>
-          <h3>OBD-II Telematics Platform</h3>
-          <p>10 vehicles streaming real OBD-II PIDs, 80+ DTCs decoded, live fleet alerts. ELM327-ready.</p>
-          <div class="metric"><span class="num">27k</span><span class="lbl">messages/sec ingested</span></div>
-          <div class="metric"><span class="num">~22ms</span><span class="lbl">alert delivery</span></div>
-          <a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
       </div>
     </div>
@@ -113,7 +118,7 @@
   <section class="section" id="projects">
     <div class="container">
       <h2>All projects</h2>
-      <p class="sub">Every project is zero-dependency where possible, fully documented A-Z, and verified with a real number.</p>
+      <p class="sub">Each card links to its repository. Timings are local benchmarks on one machine, not production figures.</p>
       <div class="project-grid" id="projectGrid"></div>
     </div>
   </section>
@@ -122,7 +127,7 @@
   <section class="section alt" id="contact">
     <div class="container">
       <h2>Let's talk</h2>
-      <p class="sub">Open to junior software developer, IoT, and automotive software roles in Dubai.</p>
+      <p class="sub">Open to junior backend and API developer roles in Dubai.</p>
       <div class="contact-links">
         <a class="btn" href="mailto:akshatjagdev7@gmail.com">Email me</a>
         <a class="btn ghost" href="https://github.com/Akshat-Jagdev" target="_blank" rel="noopener">GitHub</a>
@@ -140,17 +145,18 @@
   </footer>
 
   <script>
-    // The 11 projects, with the verified number from each run.
+    // Project cards.
     const projects = [
-      { n: '01', title: 'Performance Optimization', desc: 'N+1 queries + no caching → batched + cached + indexed.', num: '99.6%', lbl: 'latency reduction (573ms → 2.3ms)', tags: ['Node.js', 'Benchmarking', 'Caching'], readme: 'https://github.com/Akshat-Jagdev/query-performance-optimization' },
-      { n: '02', title: 'File Organizer', desc: 'Automatically sorts files into category folders by type.', num: '16ms', lbl: 'to organize 200 files (vs ~30 min by hand)', tags: ['Node.js', 'Automation', 'CLI'], readme: 'https://github.com/Akshat-Jagdev/file-organizer' },
+      { n: '01', title: 'Performance Optimization', desc: 'Sequential lookups with a simulated query delay → parallel calls + cache.', num: '99.6%', lbl: 'latency reduction (573ms → 2.3ms), simulated queries', tags: ['Node.js', 'Benchmarking', 'Caching'], readme: 'https://github.com/Akshat-Jagdev/query-performance-optimization' },
+      { n: '02', title: 'File Organizer', desc: 'Automatically sorts files into category folders by type.', num: '16ms', lbl: 'to organize 200 generated files', tags: ['Node.js', 'Automation', 'CLI'], readme: 'https://github.com/Akshat-Jagdev/file-organizer' },
       { n: '03', title: 'URL Shortener', desc: 'A bit.ly clone with 302 redirects and JSON persistence.', num: '0 deps', lbl: 'built on Node\'s built-in http module', tags: ['Node.js', 'HTTP', 'REST'], readme: 'https://github.com/Akshat-Jagdev/url-shortener' },
       { n: '04', title: 'String Utils Library', desc: 'A publishable npm-style library with a clean public API.', num: '13/13', lbl: 'tests passing', tags: ['Node.js', 'Library', 'Testing'], readme: 'https://github.com/Akshat-Jagdev/string-utils' },
       { n: '05', title: 'Cart Test Suite', desc: 'Shopping-cart business logic with exhaustive edge cases.', num: '100%', lbl: 'line coverage, 15/15 tests', tags: ['Testing', 'Coverage', 'Node.js'], readme: 'https://github.com/Akshat-Jagdev/shopping-cart-test-suite' },
-      { n: '06', title: '1M-Row Data Dashboard', desc: 'Sales analytics over 1,000,000 rows, pre-aggregated.', num: '1.4ms', lbl: 'query over 1M rows', tags: ['Node.js', 'Data', 'Charts'], readme: 'https://github.com/Akshat-Jagdev/million-row-dashboard' },
-      { n: '07', title: 'Vehicle Service Tracker', desc: 'Full-stack app: React + Express + SQL + JWT + Docker.', num: '1.6ms', lbl: 'authenticated API latency', tags: ['React', 'Node.js', 'SQL', 'Docker'], readme: 'https://github.com/Akshat-Jagdev/vehicle-service-tracker', featured: true },
-      { n: '08', title: 'IoT Smart Parking', desc: 'MQTT sensors → broker → real-time WebSocket dashboard.', num: '24k', lbl: 'messages/sec, ~25ms round-trip', tags: ['MQTT', 'ESP32', 'WebSockets'], readme: 'https://github.com/Akshat-Jagdev/iot-smart-parking', featured: true },
-      { n: '09', title: 'OBD-II Telematics', desc: 'Fleet platform: live PIDs, DTC decode, alerts, map.', num: '27k', lbl: 'messages/sec, ~22ms alerts', tags: ['OBD-II', 'MQTT', 'Telematics'], readme: 'https://github.com/Akshat-Jagdev/obd2-fleet-telematics', featured: true },
+      { n: '06', title: '1M-Row Data Dashboard', desc: 'Summary API over 1,000,000 generated sales records, pre-aggregated at startup.', num: '~1.4ms', lbl: 'avg summary response, local benchmark', tags: ['Node.js', 'Data', 'Charts'], readme: 'https://github.com/Akshat-Jagdev/million-row-dashboard' },
+      { n: '07', title: 'Vehicle Service Tracker', desc: 'Full-stack app: React + Express + SQL + JWT + Docker.', num: '1.6ms', lbl: 'avg authenticated request, local benchmark', tags: ['React', 'Node.js', 'SQL', 'Docker'], readme: 'https://github.com/Akshat-Jagdev/vehicle-service-tracker', featured: true },
+      { n: '08', title: 'IoT Smart Parking', desc: 'Simulated MQTT sensors → broker → WebSocket dashboard.', num: '~22k', lbl: 'msg/sec in a 1,000-message local burst', tags: ['MQTT', 'ESP32', 'WebSockets'], readme: 'https://github.com/Akshat-Jagdev/iot-smart-parking', featured: true },
+      { n: '09', title: 'OBD-II Telematics', desc: 'Simulated OBD-II readings: DTC lookup, alert rules, map.', num: '~25k', lbl: 'msg/sec in a 1,000-message local burst', tags: ['OBD-II', 'MQTT', 'Telematics'], readme: 'https://github.com/Akshat-Jagdev/obd2-fleet-telematics', featured: true },
+      { n: '10', title: 'HRD Records System', desc: 'Spring Boot + PostgreSQL API with RBAC and audit trail; React/TypeScript front end. Synthetic data.', num: 'CI', lbl: 'GitHub Actions: backend verify + front-end build', tags: ['Java', 'PostgreSQL', 'TypeScript', 'GitHub Actions'], readme: 'https://github.com/Akshat-Jagdev/10-hrd-records-system' },
       { n: '12', title: 'Simulated Air-Handling Unit', desc: 'Self-taught OpenPLC Structured Text controller tested against a Python plant over Modbus TCP.', num: '29', lbl: 'checks passed in five closed-loop scenarios', tags: ['OpenPLC', 'Structured Text', 'Modbus TCP'], readme: 'https://github.com/Akshat-Jagdev/plc-ahu-bms', featured: false },
       { n: '11', title: 'Aquarium LED Driver', desc: '4-board 24 V LED driver panel: KiCad PCBs, ESP32-C3 PWM firmware, calculators, test procedures.', num: '4', lbl: 'PCBs routed, DRC-clean & fabricated', tags: ['KiCad', 'PCB', 'ESP32', 'Power'], readme: 'https://github.com/Akshat-Jagdev/aquarium-led-driver', featured: true },
     ];
