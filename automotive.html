@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshat Jagdev — Automotive Software, Data &amp; Test Tooling</title>
+  <meta name="description" content="Akshat Jagdev: computer science graduate building vehicle-telematics software, MQTT data pipelines, tested APIs and controls simulations. Open to automotive software, data and test roles in Europe and the Gulf." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Automotive software · data · test tooling · open to relocate</p>
+      <h1>Akshat Jagdev</h1>
+      <p class="tagline">
+        Computer science graduate (B.Tech CSE, VIT Bhopal, Feb 2026) who builds <strong>vehicle-telematics software, MQTT data pipelines and tested APIs</strong>,
+        plus a controls simulation and a fabricated 24 V PCB. Software intern at Bhilai Steel Plant (SAIL), Jul–Sep 2024.
+        Looking for a junior software, data or test role at an automotive company.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#work">See the automotive work</a>
+        <a class="btn ghost" href="#honest">What I have not done yet</a>
+        <a class="btn ghost" href="index.html">All projects</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="num">86</span><span class="lbl">SAE J1979 trouble codes decoded</span></div>
+        <div class="stat"><span class="num">~25k</span><span class="lbl">msg/sec, 1,000-message local burst</span></div>
+        <div class="stat"><span class="num">29</span><span class="lbl">closed-loop controls checks passed</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="work">
+    <div class="container">
+      <h2>Automotive and vehicle-adjacent work</h2>
+      <p class="sub">Every card links to its repository. Timings are local benchmarks on one machine, not production figures.</p>
+      <div class="featured-grid">
+        <article class="featured-card">
+          <span class="badge">Telematics</span>
+          <h3>OBD-II Fleet Telematics (simulated)</h3>
+          <p>Node.js backend that takes readings from 10 virtual vehicles over MQTT, decodes an 86-code trouble-code table, applies three alert rules (coolant temperature, check-engine, RPM) stored in SQLite and streams alerts and positions to a live map. A Python ELM327 reader shares the same topic and payload contract; it has not been tested on a real car.</p>
+          <div class="metric"><span class="num">~25k</span><span class="lbl">msg/sec ingestion, 1,000-message burst, in-memory store</span></div>
+          <div class="metric"><span class="num">86</span><span class="lbl">trouble codes in lookup table</span></div>
+          <a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Controls</span>
+          <h3>Simulated Air-Handling Unit (OpenPLC)</h3>
+          <p>Self-taught Structured Text controller on OpenPLC, tested against a Python plant model over Modbus TCP. Simulation only; no field or hardware testing.</p>
+          <div class="metric"><span class="num">29</span><span class="lbl">checks passed across five closed-loop scenarios</span></div>
+          <a href="https://github.com/Akshat-Jagdev/plc-ahu-bms" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Hardware</span>
+          <h3>4-board 24 V LED Driver Panel</h3>
+          <p>Designed in KiCad 8: AL8860 constant-current channels, dual-rail power, ESP32-C3 2 kHz PWM firmware. Boards are fabricated; bench bring-up is under way.</p>
+          <div class="metric"><span class="num">4</span><span class="lbl">PCBs routed, DRC-clean and fabricated</span></div>
+          <div class="metric"><span class="num">7</span><span class="lbl">constant-current LED channels</span></div>
+          <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Test tooling</span>
+          <h3>Vehicle Service Tracker</h3>
+          <p>React, Express, SQLite, JWT auth and Docker. 12 REST endpoints and a suite of end-to-end API tests, including one proving that one user cannot read another user's records.</p>
+          <div class="metric"><span class="num">15/15</span><span class="lbl">end-to-end API tests passing</span></div>
+          <div class="metric"><span class="num">1.6ms</span><span class="lbl">avg authenticated request, local benchmark</span></div>
+          <a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Data pipeline</span>
+          <h3>MQTT Smart Parking (simulated)</h3>
+          <p>60 simulated sensors publish to an MQTT broker; retained messages solve the late-subscriber problem; WebSocket dashboard. The ESP32 sketch is written but has not been flashed to a board.</p>
+          <div class="metric"><span class="num">~22k</span><span class="lbl">msg/sec, 1,000-message local burst</span></div>
+          <a href="https://github.com/Akshat-Jagdev/iot-smart-parking" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="featured-card">
+          <span class="badge">Internship</span>
+          <h3>Bhilai Steel Plant (SAIL)</h3>
+          <p>Software development intern, Jul–Sep 2024: built a records system for the HRD division on Java Servlets, JDBC and MySQL with foreign-key constraints, replacing a manual spreadsheet process.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="honest">
+    <div class="container">
+      <h2>What I have not done yet</h2>
+      <p class="sub">So you do not have to find out in an interview.</p>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Not yet</h3>
+          <div class="tags">
+            <span>No AUTOSAR</span><span>No CAN bus code</span><span>No UDS</span>
+            <span>No bare-metal C/C++</span><span>No real-vehicle testing</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Strong now</h3>
+          <div class="tags">
+            <span>Node.js</span><span>REST APIs</span><span>SQL</span><span>MQTT</span>
+            <span>API testing</span><span>Docker</span><span>Python (supporting)</span>
+          </div>
+        </div>
+      </div>
+      <p class="sub">I use AI coding tools daily and review what they write. I can explain every project above.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>Let's talk</h2>
+      <p class="sub">Open to junior software, data and test roles at automotive companies. Based in India, can relocate immediately; I would need employer visa support.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:akshatjagdev7@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://github.com/Akshat-Jagdev" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/akshat-jagdev-120a86291/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Plain HTML &amp; CSS, no frameworks. © 2026 Akshat Jagdev</p>
+    </div>
+  </footer>
+</body>
+</html>
