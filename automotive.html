@@ -11,8 +11,9 @@
   <meta property="og:url" content="https://akshat-jagdev.github.io/automotive.html">
   <meta property="og:image" content="https://akshat-jagdev.github.io/img/share.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F1EB">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -33,45 +34,42 @@
     <div class="actions"><a class="btn main" href="#work">See the work</a><a class="btn" href="#honest">What I haven’t done yet</a></div>
   </div>
 </header>
-<section class="band mist" id="work">
-  <div class="split">
-    <figure><img class="shot" src="img/telematics.webp" width="1600" height="1105" loading="lazy" alt="Fleet telematics dashboard: live speed, RPM, fuel and coolant readings beside a map of Dubai with ten vehicle markers"><figcaption>Simulated vehicles. Map © OpenStreetMap contributors.</figcaption></figure>
-    <div class="copy">
-      <h2>Fleet telematics</h2>
+<section class="band work" id="work">
+  <article class="ex tele">
+    <header><span class="no">1</span><h2>Fleet telematics</h2></header>
+    <div class="plates"><figure class="plate wide"><img src="img/telematics-map.webp" width="1518" height="1080" loading="lazy" alt="Map of Dubai with ten simulated vehicles marked along a route"><figcaption>Ten virtual vehicles on the live map. Map © OpenStreetMap contributors. <a href="img/telematics-map.webp">Open in colour</a></figcaption></figure><figure class="plate small"><img src="img/telematics.webp" width="1600" height="1105" loading="lazy" alt="Fleet telematics dashboard: live speed, RPM, fuel and coolant readings beside a map of Dubai with ten vehicle markers"><figcaption>Simulated vehicles. Map © OpenStreetMap contributors. <a href="img/telematics.webp">Open in colour</a></figcaption></figure></div>
+    <div class="txt">
       <p>A Node.js backend takes readings from 10 virtual vehicles over MQTT and looks up 86 trouble codes. Three alert rules, for coolant temperature, check-engine and RPM, store alerts in SQLite and stream them to a live map.</p>
       <p>A Python ELM327 reader shares the same message format and is meant for a real car.</p>
-      <p class="note">About 25,000 messages a second in a 1,000-message local burst with an in-memory store. All data is simulated, and the reader has not been tested on a vehicle.</p>
-      <p><a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics">Fleet telematics on GitHub</a></p>
+      <p class="note">About 25,000 messages a second in a 1,000-message local burst with an in-memory store. All data is simulated, and the reader has not been tested on a vehicle.</p><p class="go"><a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics">Fleet telematics on GitHub</a></p>
     </div>
-  </div>
+  </article>
 </section>
 
-<section class="band mask" id="aerocompute">
-  <div class="split flip">
-    <div class="copy">
-      <h2>When is a GPU actually worth it?</h2>
-      <p>From 2028, Formula 1 teams may use GPUs for aerodynamic simulation under a cap on rated processor power. AeroCompute asks what that means in practice: it times CPU and GPU solvers only once both reach the same accuracy, then schedules jobs within a power budget.</p>
-      <p>On small grids the GPU lost. On the largest it was 16.5 times faster than the best iterative CPU solver, but only 1.5 times faster than a direct one.</p>
-      <p class="note">Independent research in Python, built with heavy AI assistance. Not affiliated with the FIA or any team.</p>
-      <p><a href="https://github.com/Akshat-Jagdev/aerocompute-2028">AeroCompute 2028 on GitHub</a></p>
-    </div>
-    <figure>
+<section class="flag" id="aerocompute">
+  <header><span class="no">2</span><h2>AeroCompute 2028</h2></header>
+  <p class="ask">When is a GPU actually worth it?</p>
+  <figure class="graph">
       <div class="key"><span>Against the fastest iterative CPU solver</span><span class="d">Against the direct CPU solver</span></div>
-      <div class="dots">
-      <span>127²</span><div><b style="--x:30.6%"></b><em style="--x:30.6%">0.43×</em><b class="d" style="--x:4.2%"></b><em style="--x:4.2%">0.10×</em></div>
-      <span>255²</span><div><b style="--x:41.8%"></b><em style="--x:41.8%">0.80×</em><b class="d" style="--x:16.7%"></b><em class="l" style="--x:16.7%">0.20×</em></div>
-      <span>511²</span><div><b style="--x:62.1%"></b><em style="--x:62.1%">2.46×</em><b class="d" style="--x:34.0%"></b><em class="l" style="--x:34.0%">0.52×</em></div>
-      <span>1023²</span><div><b style="--x:88.3%"></b><em class="l" style="--x:88.3%">10.45×</em><b class="d" style="--x:44.1%"></b><em class="l" style="--x:44.1%">0.91×</em></div>
-      <span>2047²</span><div><b style="--x:86.1%"></b><em class="l" style="--x:86.1%">9.27×</em><b class="d" style="--x:50.3%"></b><em class="m" style="--x:50.3%">1.28×</em></div>
-      <span>4095²</span><div><b style="--x:96.6%"></b><em class="l" style="--x:96.6%">16.51×</em><b class="d" style="--x:53.6%"></b><em class="m" style="--x:53.6%">1.54×</em></div>
+      <div class="plot" role="img" aria-label="GPU speed-up by grid size. Against the fastest iterative CPU solver: 127 squared 0.43 times, 255 squared 0.80 times, 511 squared 2.46 times, 1023 squared 10.45 times, 2047 squared 9.27 times, 4095 squared 16.51 times. Against the direct CPU solver: 0.10, 0.20, 0.52, 0.91, 1.28, 1.54.">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 90.74H100"/><path class="g" d="M0 16.67H100"/><path class="one" d="M0 53.7H100"/><polyline class="i" points="8.33,67.28 25.0,57.29 41.67,39.22 58.33,15.96 75.0,17.89 91.67,8.6"/><path class="i" d="M8.33 66.91V69.7"/><path class="i" d="M25.0 54.19V59.91"/><path class="i" d="M41.67 31.94V40.1"/><path class="i" d="M58.33 14.57V16.78"/><path class="i" d="M75.0 17.78V18.06"/><path class="i" d="M91.67 8.51V8.69"/><polyline class="d" points="8.33,90.74 25.0,79.59 41.67,64.22 58.33,55.22 75.0,49.73 91.67,46.76"/><path class="d" d="M8.33 90.74V94.33"/><path class="d" d="M25.0 76.66V84.22"/><path class="d" d="M41.67 60.88V66.91"/><path class="d" d="M58.33 52.62V57.29"/><path class="d" d="M75.0 49.36V50.11"/><path class="d" d="M91.67 46.55V46.86"/></svg>
+        <span class="tick" style="top:90.74%">0.1×</span><span class="tick" style="top:53.7%">1×</span><span class="tick" style="top:16.67%">10×</span><span class="side up" style="top:53.7%">GPU faster</span><span class="side down" style="top:53.7%">CPU faster</span>
+        <b class="i" style="left:8.33%;top:67.28%"><em>0.43×</em></b><b class="i" style="left:25.0%;top:57.29%"><em>0.80×</em></b><b class="i" style="left:41.67%;top:39.22%"><em>2.46×</em></b><b class="i" style="left:58.33%;top:15.96%"><em>10.45×</em></b><b class="i" style="left:75.0%;top:17.89%"><em>9.27×</em></b><b class="i" style="left:91.67%;top:8.6%"><em>16.51×</em></b><b class="d" style="left:8.33%;top:90.74%"><em>0.10×</em></b><b class="d" style="left:25.0%;top:79.59%"><em>0.20×</em></b><b class="d" style="left:41.67%;top:64.22%"><em>0.52×</em></b><b class="d" style="left:58.33%;top:55.22%"><em>0.91×</em></b><b class="d" style="left:75.0%;top:49.73%"><em>1.28×</em></b><b class="d" style="left:91.67%;top:46.76%"><em>1.54×</em></b>
       </div>
-      <p class="note" style="margin-top:14px">Tesla T4 speed-up by grid size, log scale. Left of the white line, the CPU wins. One Kaggle session on 23 December 2026; two CPU threads for the iterative solver, one for the direct solver.</p>
+      <div class="xs" aria-hidden="true"><span>127²</span><span>255²</span><span>511²</span><span>1023²</span><span>2047²</span><span>4095²</span></div>
+      <figcaption>Tesla T4 speed-up by grid size, log scale, with 95% intervals. Below the 1× line, the CPU wins. One Kaggle session on 23 December 2026; two CPU threads for the iterative solver, one for the direct solver. With all four CPU threads, the iterative result at 2047² is 8.84×. A multi-threaded direct solver was not measured.</figcaption>
     </figure>
+  <div class="txt">
+    <p>From 2028, Formula 1 teams may use GPUs for aerodynamic simulation under a cap on rated processor power. AeroCompute asks what that means in practice: it times CPU and GPU solvers only once both reach the same accuracy, then schedules jobs within a power budget.</p>
+    <p>On small grids the GPU lost. On the largest it was 16.5 times faster than the best iterative CPU solver, but only 1.5 times faster than a direct one.</p>
+    <div><p class="note">Independent research in Python, built with heavy AI assistance. Not affiliated with the FIA or any team.</p>
+    <p class="go"><a href="https://github.com/Akshat-Jagdev/aerocompute-2028">AeroCompute 2028 on GitHub</a></p></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="split">
+<section class="band work">
+  <article class="ex ahu">
+    <header><span class="no">3</span><h3>Air-handling unit controller</h3></header>
     <figure>
       <div class="trip" role="img" aria-label="Timeline of a simulated supply fan trip. At 121 seconds the fan trips; fans and pump stop within one second and the alarm latches. The trip clears at 151 seconds but the plant stays stopped until the reset at 211 seconds, then restarts in sequence.">
         <span>Supply fan</span><div><i style="--a:0.0%;--b:15.7%"></i><i style="--a:90.7%;--b:100.0%"></i></div>
@@ -83,41 +81,41 @@
       </div>
       <figcaption>Commands from the recorded fan-trip test. The plant waits for a person to reset it, even after the fault clears.</figcaption>
     </figure>
-    <div class="copy">
-      <h3>Air-handling unit controller</h3>
+    <div class="txt">
       <p>A self-taught Structured Text program on OpenPLC, tested in a closed loop against a Python model of the plant over Modbus TCP. All 29 checks pass across five scenarios.</p>
-      <p class="note">Simulation only. It has not run on field hardware.</p>
-      <p><a href="https://github.com/Akshat-Jagdev/plc-ahu-bms">AHU controller on GitHub</a></p>
+      <p class="note">Simulation only. It has not run on field hardware.</p><p class="go"><a href="https://github.com/Akshat-Jagdev/plc-ahu-bms">AHU controller on GitHub</a></p>
     </div>
-  </div>
-  <div class="pair">
-    <article class="copy">
-      <figure><img class="shot" src="img/tracker.webp" width="1600" height="1105" loading="lazy" alt="Vehicle Service Tracker dashboard with total spend, cost by month and upcoming services"><figcaption>Running locally with demo data.</figcaption></figure>
-      <h3>Vehicle service tracker</h3>
-      <p>React, Express, SQLite and JWT sign-in across 12 REST endpoints. All 15 end-to-end API tests pass, including one proving that a user can’t read another user’s records.</p>
-      <p><a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker">Vehicle tracker on GitHub</a></p>
-    </article>
-    <article class="copy">
-      <figure><img class="shot" src="img/parking.webp" width="1600" height="1105" loading="lazy" alt="Smart parking dashboard showing 60 spots in three zones, coloured by whether each is occupied"><figcaption>Simulated sensors.</figcaption></figure>
-      <h3>Smart parking</h3>
+  </article>
+  <article class="ex tracker">
+    <header><span class="no">4</span><h3>Vehicle service tracker</h3></header>
+    <figure class="plate "><img src="img/tracker.webp" width="1600" height="1105" loading="lazy" alt="Vehicle Service Tracker dashboard with total spend, cost by month and upcoming services"><figcaption>Running locally with demo data. <a href="img/tracker.webp">Open in colour</a></figcaption></figure>
+    <div class="txt">
+      <p>React, Express, SQLite and JWT sign-in across 12 REST endpoints. All 15 end-to-end API tests pass, including one proving that a user can’t read another user’s records.</p><p class="go"><a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker">Vehicle tracker on GitHub</a></p>
+    </div>
+  </article>
+  <article class="ex park">
+    <header><span class="no">5</span><h3>Smart parking</h3></header>
+    <figure class="matrix"><div class="bays" role="img" aria-label="Snapshot of 60 simulated parking spots: Burj Khalifa 9 of 20 occupied, Marina 7 of 20 occupied, Deira 11 of 20 occupied."><span>Burj Khalifa <br>9 / 20</span><div><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span>Marina <br>7 / 20</span><div><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span>Deira <br>11 / 20</span><div><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div></div><figcaption>One recorded moment: 27 of 60 spots occupied, shown solid.</figcaption></figure>
+    <div class="txt">
       <p>Sixty simulated sensors publish over MQTT to a live WebSocket dashboard. Retained messages mean a dashboard that connects late still sees every spot.</p>
-      <p class="note">About 22,000 messages a second in a 1,000-message local burst. The ESP32 sketch has not been flashed.</p>
-      <p><a href="https://github.com/Akshat-Jagdev/iot-smart-parking">Smart parking on GitHub</a></p>
-    </article>
-  </div>
-  <div class="pair">
-    <div class="copy">
-      <h3>24 V LED driver panel</h3>
+      <p class="note">About 22,000 messages a second in a 1,000-message local burst. The ESP32 sketch has not been flashed.</p><p class="go"><a href="https://github.com/Akshat-Jagdev/iot-smart-parking">Smart parking on GitHub</a></p>
+    </div>
+    <figure class="plate small"><img src="img/parking.webp" width="1600" height="1105" loading="lazy" alt="Smart parking dashboard showing 60 spots in three zones, coloured by whether each is occupied"><figcaption>Simulated sensors. The dashboard at that same moment. <a href="img/parking.webp">Open in colour</a></figcaption></figure>
+  </article>
+  <article class="ex led">
+    <header><span class="no">6</span><h3>24 V LED driver panel</h3></header>
+    <figure class="copper"><div><img src="img/copper-1.svg" width="1505" height="200" style="width:86.0%" loading="lazy" alt="Copper artwork for the four driver boards, front layer, drawn to the same scale"><img src="img/copper-2.svg" width="1490" height="200" style="width:85.1%" loading="lazy" alt=""><img src="img/copper-3.svg" width="979" height="200" style="width:55.9%" loading="lazy" alt=""><img src="img/copper-4.svg" width="1751" height="200" style="width:100.0%" loading="lazy" alt=""></div><figcaption>Front copper of the four boards, exported from the KiCad files at one scale. The longest is 175 mm.</figcaption></figure>
+    <div class="txt">
       <p>Four boards designed in KiCad with seven constant-current drivers, two power rails and ESP32-C3 firmware dimming at 2 kHz. The boards are fabricated and bench testing is under way.</p>
-      <p><a href="index.html">Try its light mixer</a> or <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver">see the boards on GitHub</a></p>
+      <p class="go"><a href="index.html">Try its light mixer</a> or <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver">see the boards on GitHub</a></p>
     </div>
-    <div class="copy">
-      <h3>Software intern, Bhilai Steel Plant (SAIL)</h3>
-      <p>July to September 2024. I built a records system for the HRD division with Java Servlets, JDBC and MySQL, replacing a manual spreadsheet process.</p>
-    </div>
+  </article>
+  <div class="job">
+    <h3>Software intern, Bhilai Steel Plant (SAIL)</h3>
+    <p>July to September 2024. I built a records system for the HRD division with Java Servlets, JDBC and MySQL, replacing a manual spreadsheet process.</p>
   </div>
 </section>
-<section class="band mist" id="honest">
+<section class="band honest" id="honest">
   <h2>What I haven’t done yet</h2>
   <p class="lead">So you don’t have to find out in an interview.</p>
   <div class="cols">
@@ -126,8 +124,7 @@
     <div><h3>How I use AI</h3><p>I use AI coding tools daily and review what they write. AeroCompute was built with heavy AI assistance.</p></div>
   </div>
 </section>
-
-<section class="band mask" id="contact">
+<section class="band end" id="contact">
   <h2>Building something with wheels?</h2>
   <p class="lead">I’m based in India and can relocate immediately. I would need employer visa support.</p>
   <div class="actions">

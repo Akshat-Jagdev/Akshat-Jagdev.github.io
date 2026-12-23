@@ -1,6 +1,6 @@
 # Portfolio — Akshat Jagdev
 
-A clean, zero-dependency portfolio site for junior backend / API roles. Plain HTML + CSS — loads instantly, no build step, free to host.
+A clean, zero-dependency portfolio site for software, backend and IoT roles. Plain HTML + CSS — loads instantly, no build step, free to host.
 
 ---
 
@@ -11,8 +11,16 @@ A clean, zero-dependency portfolio site for junior backend / API roles. Plain HT
 
 The mixer's channels and profiles are copied from `firmware/main.ino` in
 [aquarium-led-driver](https://github.com/Akshat-Jagdev/aquarium-led-driver). Update both together.
-Screenshots come from the projects running locally with demo or simulated data. The typeface is
-[Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License), served from `fonts/`.
+Screenshots come from the projects running locally with demo or simulated data. They are shown in greyscale on the page and link to
+the colour originals. The parking diagram is the state in `img/parking.webp`; the AeroCompute chart uses the strict comparison from
+[Kaggle run 20261223T094853Z](https://github.com/Akshat-Jagdev/aerocompute-2028/blob/main/reports/kaggle-20261223T094853Z/summary.md);
+the copper drawings are exported from the KiCad files.
+
+## Design
+
+Industrial editorial: ivory `#F3F1EB`, near-black `#171717`, vermilion `#CB3029` for data and interaction only.
+[Archivo](https://github.com/Omnibus-Type/Archivo) sets titles and text, [IBM Plex Mono](https://github.com/IBM/plex) sets technical notes.
+Both are SIL Open Font License, served from `fonts/`.
 
 ## Evidence behind the less obvious skill tags
 
