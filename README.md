@@ -22,6 +22,9 @@ Industrial editorial: ivory `#F3F1EB`, near-black `#171717`, vermilion `#CB3029`
 [Archivo](https://github.com/Omnibus-Type/Archivo) sets titles and text, [IBM Plex Mono](https://github.com/IBM/plex) sets technical notes.
 Both are SIL Open Font License, served from `fonts/`.
 
+`motion.js` plays the three data exhibits once as they scroll into view. All motion is off under reduced-motion settings, and
+without the script the exhibits are simply drawn.
+
 ## Evidence behind the less obvious skill tags
 
 | Tag | Evidence (checked 9 Dec 2026) |
