@@ -6,10 +6,13 @@ A clean, zero-dependency portfolio site for junior backend / API roles. Plain HT
 
 ## What's on it
 
-- **Hero** — junior backend / API positioning, SAIL internship, three project facts.
-- **Skills** — Backend / Languages & tools / IoT & hardware / Vehicle data (simulated).
-- **Featured projects** and **All projects** — each links to its repository.
-- **Contact** — email, GitHub.
+- **Home** (`index.html`): introduction, a light mixer built around the LED driver panel, projects, experience and contact.
+- **Automotive** (`automotive.html`): the same work framed for vehicle software, data and test roles.
+
+The mixer's channels and profiles are copied from `firmware/main.ino` in
+[aquarium-led-driver](https://github.com/Akshat-Jagdev/aquarium-led-driver). Update both together.
+Screenshots come from the projects running locally with demo or simulated data. The typeface is
+[Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License), served from `fonts/`.
 
 ## Evidence behind the less obvious skill tags
 

@@ -1,127 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akshat Jagdev — Automotive Software, Data &amp; Test Tooling</title>
-  <meta name="description" content="Akshat Jagdev: computer science graduate building vehicle-telematics software, MQTT data pipelines, tested APIs and controls simulations. Open to automotive software, data and test roles in Europe and the Gulf." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akshat Jagdev, automotive software, data and test tooling</title>
+  <meta name="description" content="Akshat Jagdev: computer science graduate building vehicle telematics software, MQTT data pipelines, tested APIs and controls simulations. Open to automotive software, data and test roles in Europe and the Gulf.">
+  <meta property="og:title" content="Akshat Jagdev, automotive software, data and test tooling">
+  <meta property="og:description" content="Akshat Jagdev: computer science graduate building vehicle telematics software, MQTT data pipelines, tested APIs and controls simulations. Open to automotive software, data and test roles in Europe and the Gulf.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akshat-jagdev.github.io/automotive.html">
+  <meta property="og:image" content="https://akshat-jagdev.github.io/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <p class="eyebrow">Automotive software · data · test tooling · open to relocate</p>
-      <h1>Akshat Jagdev</h1>
-      <p class="tagline">
-        Computer science graduate (B.Tech CSE, VIT Bhopal, Feb 2026) who builds <strong>vehicle-telematics software, MQTT data pipelines and tested APIs</strong>,
-        plus a controls simulation and a fabricated 24 V PCB. Software intern at Bhilai Steel Plant (SAIL), Jul–Sep 2024.
-        Looking for a junior software, data or test role at an automotive company.
-      </p>
-      <div class="hero-cta">
-        <a class="btn" href="#work">See the automotive work</a>
-        <a class="btn ghost" href="#honest">What I have not done yet</a>
-        <a class="btn ghost" href="index.html">All projects</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><span class="num">86</span><span class="lbl">SAE J1979 trouble codes decoded</span></div>
-        <div class="stat"><span class="num">~25k</span><span class="lbl">msg/sec, 1,000-message local burst</span></div>
-        <div class="stat"><span class="num">29</span><span class="lbl">closed-loop controls checks passed</span></div>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <section class="section" id="work">
-    <div class="container">
-      <h2>Automotive and vehicle-adjacent work</h2>
-      <p class="sub">Every card links to its repository. Timings are local benchmarks on one machine, not production figures.</p>
-      <div class="featured-grid">
-        <article class="featured-card">
-          <span class="badge">Telematics</span>
-          <h3>OBD-II Fleet Telematics (simulated)</h3>
-          <p>Node.js backend that takes readings from 10 virtual vehicles over MQTT, decodes an 86-code trouble-code table, applies three alert rules (coolant temperature, check-engine, RPM) stored in SQLite and streams alerts and positions to a live map. A Python ELM327 reader shares the same topic and payload contract; it has not been tested on a real car.</p>
-          <div class="metric"><span class="num">~25k</span><span class="lbl">msg/sec ingestion, 1,000-message burst, in-memory store</span></div>
-          <div class="metric"><span class="num">86</span><span class="lbl">trouble codes in lookup table</span></div>
-          <a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Controls</span>
-          <h3>Simulated Air-Handling Unit (OpenPLC)</h3>
-          <p>Self-taught Structured Text controller on OpenPLC, tested against a Python plant model over Modbus TCP. Simulation only; no field or hardware testing.</p>
-          <div class="metric"><span class="num">29</span><span class="lbl">checks passed across five closed-loop scenarios</span></div>
-          <a href="https://github.com/Akshat-Jagdev/plc-ahu-bms" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Hardware</span>
-          <h3>4-board 24 V LED Driver Panel</h3>
-          <p>Designed in KiCad 8: AL8860 constant-current channels, dual-rail power, ESP32-C3 2 kHz PWM firmware. Boards are fabricated; bench bring-up is under way.</p>
-          <div class="metric"><span class="num">4</span><span class="lbl">PCBs routed, DRC-clean and fabricated</span></div>
-          <div class="metric"><span class="num">7</span><span class="lbl">constant-current LED channels</span></div>
-          <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Test tooling</span>
-          <h3>Vehicle Service Tracker</h3>
-          <p>React, Express, SQLite, JWT auth and Docker. 12 REST endpoints and a suite of end-to-end API tests, including one proving that one user cannot read another user's records.</p>
-          <div class="metric"><span class="num">15/15</span><span class="lbl">end-to-end API tests passing</span></div>
-          <div class="metric"><span class="num">1.6ms</span><span class="lbl">avg authenticated request, local benchmark</span></div>
-          <a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Data pipeline</span>
-          <h3>MQTT Smart Parking (simulated)</h3>
-          <p>60 simulated sensors publish to an MQTT broker; retained messages solve the late-subscriber problem; WebSocket dashboard. The ESP32 sketch is written but has not been flashed to a board.</p>
-          <div class="metric"><span class="num">~22k</span><span class="lbl">msg/sec, 1,000-message local burst</span></div>
-          <a href="https://github.com/Akshat-Jagdev/iot-smart-parking" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="featured-card">
-          <span class="badge">Internship</span>
-          <h3>Bhilai Steel Plant (SAIL)</h3>
-          <p>Software development intern, Jul–Sep 2024: built a records system for the HRD division on Java Servlets, JDBC and MySQL with foreign-key constraints, replacing a manual spreadsheet process.</p>
-        </article>
-      </div>
+<nav aria-label="Main">
+  <a href="index.html">Akshat Jagdev</a>
+  <a href="index.html#projects">Projects</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="automotive.html" aria-current="page">Automotive</a>
+  <a href="#contact">Contact</a>
+</nav>
+<main id="main">
+<header class="intro">
+  <h1>Software, data and test tools for vehicles</h1>
+  <div>
+    <p>I’m Akshat, a computer science graduate (VIT Bhopal, February 2026). I build telematics software, MQTT data pipelines and tested APIs. I’m looking for a junior software, data or test role at an automotive company.</p>
+    <div class="actions"><a class="btn main" href="#work">See the work</a><a class="btn" href="#honest">What I haven’t done yet</a></div>
+  </div>
+</header>
+<section class="band mist" id="work">
+  <div class="split">
+    <figure><img class="shot" src="img/telematics.webp" width="1600" height="1105" loading="lazy" alt="Fleet telematics dashboard: live speed, RPM, fuel and coolant readings beside a map of Dubai with ten vehicle markers"><figcaption>Simulated vehicles. Map © OpenStreetMap contributors.</figcaption></figure>
+    <div class="copy">
+      <h2>Fleet telematics</h2>
+      <p>A Node.js backend takes readings from 10 virtual vehicles over MQTT and looks up 86 trouble codes. Three alert rules, for coolant temperature, check-engine and RPM, store alerts in SQLite and stream them to a live map.</p>
+      <p>A Python ELM327 reader shares the same message format and is meant for a real car.</p>
+      <p class="note">About 25,000 messages a second in a 1,000-message local burst with an in-memory store. All data is simulated, and the reader has not been tested on a vehicle.</p>
+      <p><a href="https://github.com/Akshat-Jagdev/obd2-fleet-telematics">Fleet telematics on GitHub</a></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section alt" id="honest">
-    <div class="container">
-      <h2>What I have not done yet</h2>
-      <p class="sub">So you do not have to find out in an interview.</p>
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>Not yet</h3>
-          <div class="tags">
-            <span>No AUTOSAR</span><span>No CAN bus code</span><span>No UDS</span>
-            <span>No bare-metal C/C++</span><span>No real-vehicle testing</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Strong now</h3>
-          <div class="tags">
-            <span>Node.js</span><span>REST APIs</span><span>SQL</span><span>MQTT</span>
-            <span>API testing</span><span>Docker</span><span>Python (supporting)</span>
-          </div>
-        </div>
+<section class="band mask" id="aerocompute">
+  <div class="split flip">
+    <div class="copy">
+      <h2>When is a GPU actually worth it?</h2>
+      <p>From 2028, Formula 1 teams may use GPUs for aerodynamic simulation under a cap on rated processor power. AeroCompute asks what that means in practice: it times CPU and GPU solvers only once both reach the same accuracy, then schedules jobs within a power budget.</p>
+      <p>On small grids the GPU lost. On the largest it was 16.5 times faster than the best iterative CPU solver, but only 1.5 times faster than a direct one.</p>
+      <p class="note">Independent research in Python, built with heavy AI assistance. Not affiliated with the FIA or any team.</p>
+      <p><a href="https://github.com/Akshat-Jagdev/aerocompute-2028">AeroCompute 2028 on GitHub</a></p>
+    </div>
+    <figure>
+      <div class="key"><span>Against the fastest iterative CPU solver</span><span class="d">Against the direct CPU solver</span></div>
+      <div class="dots">
+      <span>127²</span><div><b style="--x:30.6%"></b><em style="--x:30.6%">0.43×</em><b class="d" style="--x:4.2%"></b><em style="--x:4.2%">0.10×</em></div>
+      <span>255²</span><div><b style="--x:41.8%"></b><em style="--x:41.8%">0.80×</em><b class="d" style="--x:16.7%"></b><em class="l" style="--x:16.7%">0.20×</em></div>
+      <span>511²</span><div><b style="--x:62.1%"></b><em style="--x:62.1%">2.46×</em><b class="d" style="--x:34.0%"></b><em class="l" style="--x:34.0%">0.52×</em></div>
+      <span>1023²</span><div><b style="--x:88.3%"></b><em class="l" style="--x:88.3%">10.45×</em><b class="d" style="--x:44.1%"></b><em class="l" style="--x:44.1%">0.91×</em></div>
+      <span>2047²</span><div><b style="--x:86.1%"></b><em class="l" style="--x:86.1%">9.27×</em><b class="d" style="--x:50.3%"></b><em class="m" style="--x:50.3%">1.28×</em></div>
+      <span>4095²</span><div><b style="--x:96.6%"></b><em class="l" style="--x:96.6%">16.51×</em><b class="d" style="--x:53.6%"></b><em class="m" style="--x:53.6%">1.54×</em></div>
       </div>
-      <p class="sub">I use AI coding tools daily and review what they write. I can explain every project above.</p>
-    </div>
-  </section>
+      <p class="note" style="margin-top:14px">Tesla T4 speed-up by grid size, log scale. Left of the white line, the CPU wins. One Kaggle session on 23 December 2026; two CPU threads for the iterative solver, one for the direct solver.</p>
+    </figure>
+  </div>
+</section>
 
-  <section class="section" id="contact">
-    <div class="container">
-      <h2>Let's talk</h2>
-      <p class="sub">Open to junior software, data and test roles at automotive companies. Based in India, can relocate immediately; I would need employer visa support.</p>
-      <div class="contact-links">
-        <a class="btn" href="mailto:akshatjagdev7@gmail.com">Email me</a>
-        <a class="btn ghost" href="https://github.com/Akshat-Jagdev" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/akshat-jagdev-120a86291/" target="_blank" rel="noopener">LinkedIn</a>
+<section class="band">
+  <div class="split">
+    <figure>
+      <div class="trip" role="img" aria-label="Timeline of a simulated supply fan trip. At 121 seconds the fan trips; fans and pump stop within one second and the alarm latches. The trip clears at 151 seconds but the plant stays stopped until the reset at 211 seconds, then restarts in sequence.">
+        <span>Supply fan</span><div><i style="--a:0.0%;--b:15.7%"></i><i style="--a:90.7%;--b:100.0%"></i></div>
+        <span>Return fan</span><div><i style="--a:0.0%;--b:15.7%"></i><i style="--a:87.1%;--b:100.0%"></i></div>
+        <span>Pump</span><div><i style="--a:0.0%;--b:15.7%"></i></div>
+        <span>Dampers</span><div><i style="--a:80.0%;--b:94.3%"></i></div>
+        <span>Alarm</span><div><i class="bad" style="--a:15.7%;--b:80.0%"></i></div>
+        <span></span><div class="axis"><span style="--a:15.0%">Trip<br>121 s</span><span style="--a:36.4%">Cleared<br>151 s</span><span style="--a:79.3%">Reset<br>211 s</span></div>
       </div>
+      <figcaption>Commands from the recorded fan-trip test. The plant waits for a person to reset it, even after the fault clears.</figcaption>
+    </figure>
+    <div class="copy">
+      <h3>Air-handling unit controller</h3>
+      <p>A self-taught Structured Text program on OpenPLC, tested in a closed loop against a Python model of the plant over Modbus TCP. All 29 checks pass across five scenarios.</p>
+      <p class="note">Simulation only. It has not run on field hardware.</p>
+      <p><a href="https://github.com/Akshat-Jagdev/plc-ahu-bms">AHU controller on GitHub</a></p>
     </div>
-  </section>
+  </div>
+  <div class="pair">
+    <article class="copy">
+      <figure><img class="shot" src="img/tracker.webp" width="1600" height="1105" loading="lazy" alt="Vehicle Service Tracker dashboard with total spend, cost by month and upcoming services"><figcaption>Running locally with demo data.</figcaption></figure>
+      <h3>Vehicle service tracker</h3>
+      <p>React, Express, SQLite and JWT sign-in across 12 REST endpoints. All 15 end-to-end API tests pass, including one proving that a user can’t read another user’s records.</p>
+      <p><a href="https://github.com/Akshat-Jagdev/vehicle-service-tracker">Vehicle tracker on GitHub</a></p>
+    </article>
+    <article class="copy">
+      <figure><img class="shot" src="img/parking.webp" width="1600" height="1105" loading="lazy" alt="Smart parking dashboard showing 60 spots in three zones, coloured by whether each is occupied"><figcaption>Simulated sensors.</figcaption></figure>
+      <h3>Smart parking</h3>
+      <p>Sixty simulated sensors publish over MQTT to a live WebSocket dashboard. Retained messages mean a dashboard that connects late still sees every spot.</p>
+      <p class="note">About 22,000 messages a second in a 1,000-message local burst. The ESP32 sketch has not been flashed.</p>
+      <p><a href="https://github.com/Akshat-Jagdev/iot-smart-parking">Smart parking on GitHub</a></p>
+    </article>
+  </div>
+  <div class="pair">
+    <div class="copy">
+      <h3>24 V LED driver panel</h3>
+      <p>Four boards designed in KiCad with seven constant-current drivers, two power rails and ESP32-C3 firmware dimming at 2 kHz. The boards are fabricated and bench testing is under way.</p>
+      <p><a href="index.html">Try its light mixer</a> or <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver">see the boards on GitHub</a></p>
+    </div>
+    <div class="copy">
+      <h3>Software intern, Bhilai Steel Plant (SAIL)</h3>
+      <p>July to September 2024. I built a records system for the HRD division with Java Servlets, JDBC and MySQL, replacing a manual spreadsheet process.</p>
+    </div>
+  </div>
+</section>
+<section class="band mist" id="honest">
+  <h2>What I haven’t done yet</h2>
+  <p class="lead">So you don’t have to find out in an interview.</p>
+  <div class="cols">
+    <div><h3>Not yet</h3><p>AUTOSAR, CAN bus code, UDS, bare-metal C or C++, or testing on a real vehicle</p></div>
+    <div><h3>Strong now</h3><p>Node.js, REST APIs, SQL, MQTT and API testing, with Docker and Python in support</p></div>
+    <div><h3>How I use AI</h3><p>I use AI coding tools daily and review what they write. AeroCompute was built with heavy AI assistance.</p></div>
+  </div>
+</section>
 
-  <footer>
-    <div class="container">
-      <p>Plain HTML &amp; CSS, no frameworks. © 2026 Akshat Jagdev</p>
-    </div>
-  </footer>
+<section class="band mask" id="contact">
+  <h2>Building something with wheels?</h2>
+  <p class="lead">I’m based in India and can relocate immediately. I would need employer visa support.</p>
+  <div class="actions">
+    <a class="btn main" href="mailto:akshatjagdev7@gmail.com">akshatjagdev7@gmail.com</a>
+    <a class="btn" href="https://github.com/Akshat-Jagdev">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/akshat-jagdev-120a86291/">LinkedIn</a>
+  </div>
+</section>
+</main>
+<footer><p>© 2026 Akshat Jagdev. Plain HTML and CSS, no frameworks or trackers.</p></footer>
 </body>
 </html>
