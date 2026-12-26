@@ -35,7 +35,7 @@ a:hover { color: var(--red); }
 .go { font-weight: 650; }
 .go a { display: inline-block; padding: 8px 0; text-decoration-thickness: 2px; text-decoration-color: var(--red); }
 
-nav { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 6px var(--gutter); border-bottom: 1px solid var(--ink); background: var(--paper); view-transition-name: nav; }
+nav { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 6px var(--gutter); border-bottom: 1px solid var(--ink); background: rgb(243 241 235 / .8); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); view-transition-name: nav; }
 nav a { padding: 10px 0; text-decoration: none; }
 nav a:first-child { margin-right: auto; font-weight: 750; }
 nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 6px; }
@@ -151,6 +151,22 @@ figcaption { margin-top: 10px; }
 .side.down { translate: 0 12%; }
 .xs { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; padding-top: 8px; }
 
+/* two speakers */
+.duo figure { grid-column: 1 / -1; }
+.waves { display: grid; grid-template-columns: calc((100% - 11 * var(--gap)) / 12) 1fr; gap: 0 var(--gap); font: 400 13px/1.5 var(--mono); }
+.waves span { align-self: center; }
+.waves svg { width: 100%; height: clamp(64px, 8vw, 128px); border-top: 1px solid var(--rule); }
+.waves path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.waves svg:nth-of-type(2) path { stroke: var(--red); }
+.waves svg:last-child { border-block: 1px solid var(--ink); }
+.waves svg:last-child path { stroke-width: 3; }
+.verdict { margin: 18px 0 10px; max-width: none; font-size: clamp(1.9rem, 5vw, 5rem); font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--red); }
+.verdict.ok { color: var(--ink); }
+.tune { display: grid; grid-template-columns: 7fr 5fr; gap: 12px var(--gap); align-items: end; }
+.tune > * { grid-column: auto; }
+.tune .faders { display: block; }
+.duo .txt { grid-column: 2 / 8; }
+
 /* fan-trip timeline */
 .ahu figure { grid-column: 1 / -1; }
 .trip { display: grid; grid-template-columns: calc((100% - 11 * var(--gap)) / 12) 1fr; gap: 0 var(--gap); }
@@ -217,7 +233,8 @@ footer { padding: 14px var(--gutter); border-top: 1px solid var(--ink); }
   .faders { grid-template-columns: 1fr 1fr; }
   .tank { height: 280px; }
   .fixture { left: 0; translate: none; }
-  .bays, .trip { grid-template-columns: 1fr; }
+  .bays, .trip, .waves, .tune { grid-template-columns: 1fr; }
+  .waves span { padding-top: 8px; }
   .bays div { grid-template-columns: repeat(10, 1fr); margin-bottom: 14px; }
   .bays i { aspect-ratio: 1; }
   .bays br { display: none; }
@@ -246,17 +263,15 @@ footer { padding: 14px var(--gutter); border-top: 1px solid var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Motion explains a change or plays recorded data once. Nothing loops and no text waits for it. */
+/* Motion explains a change, answers the reader or plays recorded data once. Nothing loops. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .btn, .profiles button { transition: background-color .18s var(--out), color .18s var(--out), border-color .18s var(--out), scale .18s var(--out); }
   .btn:active, .profiles button:active { scale: .97; }
   a { transition: color .18s var(--out), text-decoration-color .18s var(--out); }
   .plate img { transition: filter .45s var(--out); }
-  .fish { transition: translate 1.8s cubic-bezier(.45, 0, .15, 1); }
-  .fish:nth-of-type(even) { transition-duration: 2.3s; }
-  .swim .fish { translate: -64px 6px; }
-  .swim .fish:nth-of-type(even) { translate: -88px -8px; }
+  .list a { transition: translate .35s var(--out), color .18s var(--out); }
+  .verdict { transition: color .35s var(--out); }
   .plot svg { clip-path: inset(-20px); transition: clip-path 1.5s cubic-bezier(.5, 0, .15, 1); }
   .plot.wait svg { clip-path: inset(-20px 100% -20px -20px); }
   .trip > div:not(.axis) { clip-path: inset(0); transition: clip-path 1.5s linear; }
@@ -267,4 +282,42 @@ footer { padding: 14px var(--gutter); border-top: 1px solid var(--ink); }
   .bays .on:nth-child(5n + 2) { transition-delay: .65s; }
   .bays.wait .on { background-color: transparent; }
 }
-@media (hover: hover) { .plate img:hover { filter: none; } }
+@media (hover: hover) { .plate img:hover { filter: none; } .list li:hover a { translate: 12px 0; } }
+
+/* Scroll-linked motion: the reader's scroll is the clock. Browsers without it show the finished page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes grow { from { scale: 0 1; } }
+    @keyframes rise { from { translate: 0 72px; scale: .92; } }
+    @keyframes slide { from { translate: 9vw 0; } }
+    @keyframes recede { to { opacity: .15; scale: .94; translate: 0 40px; } }
+    @keyframes sink { to { translate: 0 14%; } }
+    @keyframes open { from { clip-path: inset(0 7%); } to { clip-path: inset(0); } }
+    @keyframes trace { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+    @keyframes land { from { opacity: 0; scale: .2; } }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; background: var(--red); transform-origin: 0 0; z-index: 6; animation: grow linear both; animation-timeline: scroll(root); }
+    .plate, .phones img, .duo figure, .copper { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    .phones img + img { animation-range: entry 0% cover 48%; }
+    .ex > header :is(h2, h3) { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    main > section { overflow-x: clip; }
+    .intro { animation: recede linear both; animation-timeline: view(); animation-range: exit 10% exit 100%; }
+    .tank > svg { animation: sink linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .flag { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .plot svg { animation: trace linear both; animation-timeline: view(); animation-range: cover 20% cover 55%; }
+    /* The chart holds still while scrolling draws it. */
+    @media (min-width: 821px) and (min-height: 600px) {
+      .scene { height: 230vh; view-timeline: --scene block; }
+      .pin { --h: min(clamp(380px, 44vw, 660px), 100vh - 190px); position: sticky; top: max(72px, (100vh - var(--h)) / 2 - 10px); }
+      .pin .plot { height: var(--h); }
+      .pin .plot svg { animation-timeline: --scene; animation-range: contain 0% contain 85%; }
+      .pin .plot b { animation: land linear both; animation-timeline: --scene; animation-range: contain var(--at) contain calc(var(--at) + 7%); }
+      .plot b:nth-of-type(6n + 1) { --at: 5%; }
+      .plot b:nth-of-type(6n + 2) { --at: 19%; }
+      .plot b:nth-of-type(6n + 3) { --at: 33%; }
+      .plot b:nth-of-type(6n + 4) { --at: 47%; }
+      .plot b:nth-of-type(6n + 5) { --at: 61%; }
+      .plot b:nth-of-type(6n) { --at: 75%; }
+    }
+  }
+}
+

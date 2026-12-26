@@ -13,3 +13,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     seen.observe(el);
   }
 }
+
+// Underlines the section being read. The automotive page already marks itself.
+if (!document.querySelector('nav [aria-current]')) {
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const reading = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      const now = links.findLast((a) => {
+        const s = document.querySelector(a.hash);
+        return s === target || s.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
+      });
+      for (const a of links) a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  for (const s of document.querySelectorAll('main > *')) reading.observe(s);
+}

@@ -59,7 +59,7 @@
       <label for="f-d">Deep red <output id="o-d">300</output><input id="f-d" type="range" min="0" max="4095" value="300"></label>
     </div>
     <div class="profiles" id="profiles" role="group" aria-label="Light profiles"></div>
-    <p class="note">This is my aquarium light driver: four boards designed in KiCad, now fabricated and being tested on the bench. The faders use the same four channels, 12-bit range and light profiles as its ESP32 firmware. The tank is a drawing and its colours are approximate. <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver">See the boards and firmware</a></p>
+    <p class="note">This is my aquarium light driver: four boards designed in KiCad, now fabricated and being tested on the bench. The faders use the same four channels, 12-bit range and light profiles as its ESP32 firmware. The tank is a drawing and its colours are approximate. Point at the water and the fish come over. <a href="https://github.com/Akshat-Jagdev/aquarium-led-driver">See the boards and firmware</a></p>
   </div>
 </header>
 
@@ -98,6 +98,7 @@
   <header><span class="no">4</span><h2>AeroCompute 2028</h2></header>
   <p class="ask">When is a GPU actually worth it?</p>
   <figure class="graph">
+      <div class="scene"><div class="pin">
       <div class="key"><span>Against the fastest iterative CPU solver</span><span class="d">Against the direct CPU solver</span></div>
       <div class="plot" role="img" aria-label="GPU speed-up by grid size. Against the fastest iterative CPU solver: 127 squared 0.43 times, 255 squared 0.80 times, 511 squared 2.46 times, 1023 squared 10.45 times, 2047 squared 9.27 times, 4095 squared 16.51 times. Against the direct CPU solver: 0.10, 0.20, 0.52, 0.91, 1.28, 1.54.">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 90.74H100"/><path class="g" d="M0 16.67H100"/><path class="one" d="M0 53.7H100"/><polyline class="i" points="8.33,67.28 25.0,57.29 41.67,39.22 58.33,15.96 75.0,17.89 91.67,8.6"/><path class="i" d="M8.33 66.91V69.7"/><path class="i" d="M25.0 54.19V59.91"/><path class="i" d="M41.67 31.94V40.1"/><path class="i" d="M58.33 14.57V16.78"/><path class="i" d="M75.0 17.78V18.06"/><path class="i" d="M91.67 8.51V8.69"/><polyline class="d" points="8.33,90.74 25.0,79.59 41.67,64.22 58.33,55.22 75.0,49.73 91.67,46.76"/><path class="d" d="M8.33 90.74V94.33"/><path class="d" d="M25.0 76.66V84.22"/><path class="d" d="M41.67 60.88V66.91"/><path class="d" d="M58.33 52.62V57.29"/><path class="d" d="M75.0 49.36V50.11"/><path class="d" d="M91.67 46.55V46.86"/></svg>
@@ -105,6 +106,7 @@
         <b class="i" style="left:8.33%;top:67.28%"><em>0.43×</em></b><b class="i" style="left:25.0%;top:57.29%"><em>0.80×</em></b><b class="i" style="left:41.67%;top:39.22%"><em>2.46×</em></b><b class="i" style="left:58.33%;top:15.96%"><em>10.45×</em></b><b class="i" style="left:75.0%;top:17.89%"><em>9.27×</em></b><b class="i" style="left:91.67%;top:8.6%"><em>16.51×</em></b><b class="d" style="left:8.33%;top:90.74%"><em>0.10×</em></b><b class="d" style="left:25.0%;top:79.59%"><em>0.20×</em></b><b class="d" style="left:41.67%;top:64.22%"><em>0.52×</em></b><b class="d" style="left:58.33%;top:55.22%"><em>0.91×</em></b><b class="d" style="left:75.0%;top:49.73%"><em>1.28×</em></b><b class="d" style="left:91.67%;top:46.76%"><em>1.54×</em></b>
       </div>
       <div class="xs" aria-hidden="true"><span>127²</span><span>255²</span><span>511²</span><span>1023²</span><span>2047²</span><span>4095²</span></div>
+      </div></div>
       <figcaption>Tesla T4 speed-up by grid size, log scale, with 95% intervals. Below the 1× line, the CPU wins. One Kaggle session on 23 December 2026; two CPU threads for the iterative solver, one for the direct solver. With all four CPU threads, the iterative result at 2047² is 8.84×. A multi-threaded direct solver was not measured.</figcaption>
     </figure>
   <div class="txt">
@@ -116,8 +118,28 @@
 </section>
 
 <section class="band work">
+  <article class="ex duo">
+    <header><span class="no">5</span><h3>Terrace Audio</h3></header>
+    <figure>
+      <div class="waves" id="waves" aria-hidden="true">
+        <span>JBL</span><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path/></svg>
+        <span>PartyPal</span><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path/></svg>
+        <span>Together</span><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path/></svg>
+      </div>
+      <p class="verdict" id="gap">PartyPal is 61 ms late</p>
+      <div class="tune">
+        <div class="faders"><label for="lag">Delay added to the JBL <output id="o-lag">0 ms</output><input id="lag" type="range" min="0" max="120" value="0"></label></div>
+        <div class="profiles"><button type="button" id="cal">Calibrate</button><button type="button" id="hear">Hear it</button></div>
+      </div>
+      <figcaption>Line the speakers up yourself, or let Calibrate do it. The app added 61 ms in a live outdoor run on 24 December 2026. The waves and sound here are illustrations; headphones make the gap clearest.</figcaption>
+    </figure>
+    <div class="txt">
+      <p>A Mac app that plays music through two different Bluetooth speakers as one pair. It listens through the Mac’s microphone, then corrects delay, loudness and tone.</p>
+      <p class="note">Two live outdoor calibrations ended within 6 ms. Not yet tested over a long session. Swift, C and Core Audio, built with AI coding agents.</p><p class="go"><a href="https://github.com/Akshat-Jagdev/terrace-audio">Terrace Audio on GitHub</a></p>
+    </div>
+  </article>
   <article class="ex ahu">
-    <header><span class="no">5</span><h3>Air-handling unit controller</h3></header>
+    <header><span class="no">6</span><h3>Air-handling unit controller</h3></header>
     <figure>
       <div class="trip" role="img" aria-label="Timeline of a simulated supply fan trip. At 121 seconds the fan trips; fans and pump stop within one second and the alarm latches. The trip clears at 151 seconds but the plant stays stopped until the reset at 211 seconds, then restarts in sequence.">
         <span>Supply fan</span><div><i style="--a:0.0%;--b:15.7%"></i><i style="--a:90.7%;--b:100.0%"></i></div>
@@ -135,7 +157,7 @@
     </div>
   </article>
   <article class="ex gym">
-    <header><span class="no">6</span><h3>Adaptive gym coach</h3></header>
+    <header><span class="no">7</span><h3>Adaptive gym coach</h3></header>
     <div class="phones">
       <img src="img/gym-today.webp" width="600" height="1304" loading="lazy" alt="Today screen: first move is a treadmill walk, about 41 minutes, with a Start Workout button">
       <img src="img/gym-swap.webp" width="600" height="1304" loading="lazy" alt="Swap screen: leg press is taken, so the app suggests a goblet squat and keeps three logged sets">
@@ -149,7 +171,7 @@
 
 <section class="band more">
   <h2>More projects</h2>
-  <ul class="list"><li><span class="no">7</span><a href="https://github.com/Akshat-Jagdev/10-hrd-records-system">HRD records system</a><span>Personnel records API with four access roles and an append-only audit trail. Personal project on synthetic data, separate from my internship.</span><span>Java, Spring Boot, PostgreSQL, React, TypeScript</span></li><li><span class="no">8</span><a href="https://github.com/Akshat-Jagdev/universal-speaker-eq">Universal Speaker EQ</a><span>Mac app that measures a speaker and its room, then fits EQ filters. Built with AI coding agents.</span><span>Python, Qt, signal processing</span></li><li><span class="no">9</span><a href="https://github.com/Akshat-Jagdev/cv-builder">CV Builder</a><span>A chat assistant that interviews you and fills in a structured CV. It treats model output as untrusted input. Built with AI coding assistants.</span><span>Next.js, TypeScript, Ollama</span></li><li><span class="no">10</span><a href="https://github.com/Akshat-Jagdev/million-row-dashboard">Million-row dashboard</a><span>Summarises 1,000,000 generated sales records at startup, then answers in about 1.4 ms on my laptop.</span><span>Node.js, Chart.js</span></li><li><span class="no">11</span><a href="https://github.com/Akshat-Jagdev/query-performance-optimization">Performance optimisation</a><span>Replaces sequential lookups with parallel calls and a cache: 573 ms down to 2.3 ms with simulated query delays.</span><span>Node.js, benchmarking</span></li><li><span class="no">12</span><a href="https://github.com/Akshat-Jagdev/shopping-cart-test-suite">Shopping cart test suite</a><span>Cart logic with 15 passing tests and 100% line coverage.</span><span>Node.js test runner</span></li><li><span class="no">13</span><a href="https://github.com/Akshat-Jagdev/url-shortener">URL shortener</a><span>Short links with 302 redirects and saved state, using only Node’s built-in HTTP module.</span><span>Node.js</span></li><li><span class="no">14</span><a href="https://github.com/Akshat-Jagdev/string-utils">String utilities</a><span>A small library with a clean public API and 13 passing tests.</span><span>Node.js</span></li><li><span class="no">15</span><a href="https://github.com/Akshat-Jagdev/file-organizer">File organiser</a><span>Command-line tool that sorts a folder by file type: 200 files in about 16 ms.</span><span>Node.js</span></li></ul>
+  <ul class="list"><li><span class="no">8</span><a href="https://github.com/Akshat-Jagdev/10-hrd-records-system">HRD records system</a><span>Personnel records API with four access roles and an append-only audit trail. Personal project on synthetic data, separate from my internship.</span><span>Java, Spring Boot, PostgreSQL, React, TypeScript</span></li><li><span class="no">9</span><a href="https://github.com/Akshat-Jagdev/universal-speaker-eq">Universal Speaker EQ</a><span>Mac app that measures a speaker and its room, then fits EQ filters. Built with AI coding agents.</span><span>Python, Qt, signal processing</span></li><li><span class="no">10</span><a href="https://github.com/Akshat-Jagdev/cv-builder">CV Builder</a><span>A chat assistant that interviews you and fills in a structured CV. It treats model output as untrusted input. Built with AI coding assistants.</span><span>Next.js, TypeScript, Ollama</span></li><li><span class="no">11</span><a href="https://github.com/Akshat-Jagdev/million-row-dashboard">Million-row dashboard</a><span>Summarises 1,000,000 generated sales records at startup, then answers in about 1.4 ms on my laptop.</span><span>Node.js, Chart.js</span></li><li><span class="no">12</span><a href="https://github.com/Akshat-Jagdev/query-performance-optimization">Performance optimisation</a><span>Replaces sequential lookups with parallel calls and a cache: 573 ms down to 2.3 ms with simulated query delays.</span><span>Node.js, benchmarking</span></li><li><span class="no">13</span><a href="https://github.com/Akshat-Jagdev/shopping-cart-test-suite">Shopping cart test suite</a><span>Cart logic with 15 passing tests and 100% line coverage.</span><span>Node.js test runner</span></li><li><span class="no">14</span><a href="https://github.com/Akshat-Jagdev/url-shortener">URL shortener</a><span>Short links with 302 redirects and saved state, using only Node’s built-in HTTP module.</span><span>Node.js</span></li><li><span class="no">15</span><a href="https://github.com/Akshat-Jagdev/string-utils">String utilities</a><span>A small library with a clean public API and 13 passing tests.</span><span>Node.js</span></li><li><span class="no">16</span><a href="https://github.com/Akshat-Jagdev/file-organizer">File organiser</a><span>Command-line tool that sorts a folder by file type: 200 files in about 16 ms.</span><span>Node.js</span></li></ul>
 </section>
 
 <section class="band" id="experience">
@@ -219,23 +241,73 @@
     for (const b of buttons.children) b.setAttribute('aria-pressed', profiles[b.textContent].join() === v.join());
   };
 
-  // Fades from wherever the faders are now, so a new click or a drag can take over mid-way.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame;
-  const glide = (to, ms) => {
-    cancelAnimationFrame(frame);
-    const from = keys.map((k) => +$('f-' + k).value);
+  const tween = (ms, paint) => {
     const start = performance.now();
+    let id;
     const step = (now) => {
       const t = ms ? Math.min(1, Math.max(0, now - start) / ms) : 1;
-      const ease = 1 - (1 - t) ** 3;
-      keys.forEach((k, j) => { $('f-' + k).value = Math.round(from[j] + (to[j] - from[j]) * ease); });
-      draw();
-      if (t < 1) frame = requestAnimationFrame(step);
+      paint(1 - (1 - t) ** 3);
+      if (t < 1) id = requestAnimationFrame(step);
     };
     step(start);
-    if (ms) $('light').parentElement.classList.toggle('swim');
+    return () => cancelAnimationFrame(id);
   };
+
+  // Fades from wherever the faders are now, so a new click or a drag can take over mid-way.
+  let stop = () => {};
+  const glide = (to, ms) => {
+    stop();
+    const from = keys.map((k) => +$('f-' + k).value);
+    stop = tween(ms, (e) => {
+      keys.forEach((k, j) => { $('f-' + k).value = Math.round(from[j] + (to[j] - from[j]) * e); });
+      draw();
+    });
+    if (ms) startle();
+  };
+
+  // Each fish is a damped spring: it chases the pointer, then goes home. The loop stops once all are at rest.
+  const tank = document.querySelector('.tank');
+  const water = tank.querySelector('svg');
+  const fish = [...water.querySelectorAll('.fish')].map((el, i) => {
+    const [move, size] = el.transform.baseVal;
+    const { e: x, f: y } = move.matrix;
+    return { el, x, y, home: [x, y], size: size.matrix.a, vx: 0, vy: 0, face: 1, pull: 5 + i % 4 * 1.6, off: [(i % 3 - 1) * 58, (i % 4 - 1.5) * 26] };
+  });
+  let goal, last, swimming, leave;
+  const swim = (now) => {
+    const dt = Math.min(.032, (now - last) / 1000);
+    last = now;
+    swimming = false;
+    for (const f of fish) {
+      const tx = goal ? goal.x + f.off[0] : f.home[0];
+      const ty = goal ? Math.min(425, Math.max(300, goal.y) + f.off[1]) : f.home[1];
+      f.vx += ((tx - f.x) * f.pull - f.vx * 3.4) * dt;
+      f.vy += ((ty - f.y) * f.pull - f.vy * 3.4) * dt;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      const way = Math.abs(f.vx) > 14 ? -Math.sign(f.vx) : goal ? Math.sign(f.face) || 1 : 1;
+      f.face += (way - f.face) * Math.min(1, dt * 9);
+      f.el.setAttribute('transform', `translate(${f.x} ${f.y}) scale(${f.size * f.face} ${f.size})`);
+      if (Math.hypot(tx - f.x, ty - f.y) > .5 || Math.hypot(f.vx, f.vy) > 1 || Math.abs(way - f.face) > .01) swimming = true;
+    }
+    if (swimming) requestAnimationFrame(swim);
+  };
+  const wake = () => {
+    if (swimming) return;
+    swimming = true;
+    last = performance.now();
+    requestAnimationFrame(swim);
+  };
+  const startle = () => { for (const f of fish) f.vx -= 260 + f.pull * 20; wake(); };
+  if (!still.matches) {
+    tank.onpointermove = tank.onpointerdown = (e) => {
+      clearTimeout(leave);
+      goal = new DOMPoint(e.clientX, e.clientY).matrixTransform(water.getScreenCTM().inverse());
+      wake();
+    };
+    tank.onpointerleave = () => { leave = setTimeout(() => { goal = null; wake(); }, 900); };
+  }
 
   for (const name in profiles) {
     const b = document.createElement('button');
@@ -244,8 +316,52 @@
     b.onclick = (e) => glide(profiles[name], e.detail === 0 || still.matches ? 0 : 700);
     buttons.append(b);
   }
-  $('faders').oninput = () => { cancelAnimationFrame(frame); draw(); };
+  $('faders').oninput = () => { stop(); draw(); };
   draw();
+
+  // Terrace Audio: PartyPal arrives 61 ms late, so the app holds the JBL back by the same amount.
+  const late = 61, first = 20;
+  const hit = (ms) => ms < 0 ? 0 : Math.exp(-ms / 11) * Math.sin(ms * .9);
+  const lag = $('lag');
+  const waves = $('waves').querySelectorAll('path');
+  const tune = () => {
+    const jbl = first + +lag.value, party = first + late, gap = party - jbl;
+    const lines = [(t) => hit(t - jbl), (t) => hit(t - party), (t) => (hit(t - jbl) + hit(t - party)) / 2];
+    lines.forEach((f, i) => {
+      let d = 'M0 20';
+      for (let t = .5; t <= 240; t += .5) d += `L${t} ${(20 - 21 * f(t)).toFixed(2)}`;
+      waves[i].setAttribute('d', d);
+    });
+    $('o-lag').textContent = `${lag.value} ms`;
+    $('gap').textContent = gap ? `${gap > 0 ? 'PartyPal' : 'JBL'} is ${Math.abs(gap)} ms late` : 'In sync';
+    $('gap').classList.toggle('ok', Math.abs(gap) <= 6);
+    $('cal').textContent = gap ? 'Calibrate' : 'Start again';
+  };
+  let halt = () => {};
+  lag.oninput = () => { halt(); tune(); };
+  $('cal').onclick = () => {
+    halt();
+    const from = +lag.value, to = from === late ? 0 : late;
+    halt = tween(still.matches ? 0 : 1100, (e) => { lag.value = Math.round(from + (to - from) * e); tune(); });
+  };
+  let audio, playing;
+  $('hear').onclick = () => {
+    audio ??= new AudioContext();
+    audio.resume();
+    playing?.stop();
+    const rate = audio.sampleRate, clip = audio.createBuffer(2, rate * 2, rate);
+    [+lag.value, late].forEach((delay, side) => {
+      const out = clip.getChannelData(side);
+      for (let beat = 0; beat < 4; beat++) {
+        const from = Math.round((beat * 480 + delay) * rate / 1000);
+        for (let i = 0; i < rate * .06; i++) out[from + i] = .35 * Math.exp(-i / rate * 90) * Math.sin(2 * Math.PI * 900 * i / rate);
+      }
+    });
+    playing = new AudioBufferSourceNode(audio, { buffer: clip });
+    playing.connect(audio.destination);
+    playing.start();
+  };
+  tune();
 }
 </script>
 <script src="motion.js"></script>

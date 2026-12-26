@@ -22,8 +22,12 @@ Industrial editorial: ivory `#F3F1EB`, near-black `#171717`, vermilion `#CB3029`
 [Archivo](https://github.com/Omnibus-Type/Archivo) sets titles and text, [IBM Plex Mono](https://github.com/IBM/plex) sets technical notes.
 Both are SIL Open Font License, served from `fonts/`.
 
-`motion.js` plays the three data exhibits once as they scroll into view. All motion is off under reduced-motion settings, and
-without the script the exhibits are simply drawn.
+Scroll-linked motion (rising pictures, the pinned AeroCompute chart, the progress line) is CSS `animation-timeline`; browsers
+without it show the finished page. `motion.js` plays the parking and fan-trip exhibits once and marks the section being read.
+The tank and the Terrace Audio exhibit run from the script in `index.html`. All of this motion is off under reduced-motion settings.
+
+The Terrace Audio exhibit uses the 61 ms delay from the live run on 24 December 2026, listed in the
+[project README](https://github.com/Akshat-Jagdev/terrace-audio). Its waves and clicks are generated, not recorded.
 
 ## Evidence behind the less obvious skill tags
 
